@@ -1,0 +1,301 @@
+<template>
+    <div class="cgt-tracker">
+
+        <!-- Header -->
+        <div class="tracker-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <lightning-icon icon-name="standard:knowledge" size="large" class="header-icon"></lightning-icon>
+                    <div class="header-text">
+                        <h1 class="header-title">CGT Site Milestone Tracker</h1>
+                        <p class="header-subtitle">Track 31 milestones across 7 lifecycle phases</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <span class="header-badge">
+                        <lightning-icon icon-name="utility:check" size="x-small" class="badge-icon"></lightning-icon>
+                        Live Demo Mode
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar slds-p-around_medium">
+            <div class="filter-inner">
+                <lightning-combobox
+                    label="Site Type"
+                    value={selectedSiteType}
+                    options={siteTypeOptions}
+                    onchange={handleSiteTypeChange}
+                    class="filter-combo">
+                </lightning-combobox>
+                <lightning-combobox
+                    label="Pathway"
+                    value={selectedPathway}
+                    options={pathwayOptions}
+                    onchange={handlePathwayChange}
+                    class="filter-combo">
+                </lightning-combobox>
+                <lightning-combobox
+                    label="Site"
+                    value={selectedSiteId}
+                    options={siteOptions}
+                    onchange={handleSiteChange}
+                    class="filter-combo filter-combo--wide">
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="stats-row slds-p-horizontal_medium slds-p-bottom_medium">
+            <template for:each={summaryStats} for:item="stat">
+                <div key={stat.id} class={stat.cardClass}>
+                    <div class="stat-value">{stat.value}</div>
+                    <div class="stat-label">{stat.label}</div>
+                    <div class="stat-sub">{stat.sub}</div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Overall Progress -->
+        <div class="progress-card slds-m-horizontal_medium slds-m-bottom_medium slds-p-around_medium">
+            <div class="progress-header">
+                <h2 class="section-title">Overall Network Progress</h2>
+                <span class="progress-pct-label">{overallProgressLabel}</span>
+            </div>
+            <lightning-progress-bar value={overallProgress} size="large" class="slds-m-top_small"></lightning-progress-bar>
+            <div class="phase-bars slds-m-top_medium">
+                <template for:each={milestoneGroups} for:item="grp">
+                    <div key={grp.id} class="phase-bar-row">
+                        <div class="phase-bar-label">
+                            <lightning-icon icon-name={grp.icon} size="x-small" class="phase-icon"></lightning-icon>
+                            <span>{grp.name}</span>
+                        </div>
+                        <div class="phase-bar-track">
+                            <lightning-progress-bar value={grp.completionPct} size="small"></lightning-progress-bar>
+                        </div>
+                        <div class="phase-bar-pct">{grp.completionLabel}</div>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Milestone Groups -->
+        <div class="milestone-groups slds-m-horizontal_medium slds-m-bottom_large">
+            <template for:each={milestoneGroups} for:item="grp">
+                <div key={grp.id} class="milestone-group slds-m-bottom_small">
+
+                    <!-- Group Header -->
+                    <div class="group-header" data-group-id={grp.id} onclick={toggleGroup}>
+                        <div class="group-header-left">
+                            <lightning-icon icon-name={grp.icon} size="small" class="group-icon"></lightning-icon>
+                            <div class="group-title-block">
+                                <span class="group-name">{grp.name}</span>
+                                <span class="group-meta">{grp.milestoneCount} milestones</span>
+                            </div>
+                        </div>
+                        <div class="group-header-right">
+                            <span class={grp.statusBadgeClass}>{grp.statusLabel}</span>
+                            <div class="group-progress-wrap">
+                                <lightning-progress-ring value={grp.completionPct} size="medium"></lightning-progress-ring>
+                                <span class="group-pct">{grp.completionLabel}</span>
+                            </div>
+                            <lightning-icon icon-name={grp.chevronIcon} size="x-small" class="chevron-icon"></lightning-icon>
+                        </div>
+                    </div>
+
+                    <!-- Group Body -->
+                    <template if:true={grp.isExpanded}>
+                        <div class="group-body">
+                            <template for:each={grp.milestones} for:item="ms">
+                                <div key={ms.id} class={ms.rowClass} data-milestone-id={ms.id} onclick={openMilestoneDetail}>
+                                    <div class="milestone-row-left">
+                                        <span class={ms.badgeClass}>{ms.status}</span>
+                                        <span class="milestone-name">{ms.name}</span>
+                                    </div>
+                                    <div class="milestone-row-right">
+                                        <div class="applicability-flags">
+                                            <template for:each={ms.applicability} for:item="tag">
+                                                <span key={tag} class="site-type-tag">{tag}</span>
+                                            </template>
+                                        </div>
+                                        <span class="milestone-owner">{ms.owner}</span>
+                                        <span class="milestone-date">{ms.targetDate}</span>
+                                        <lightning-icon icon-name="utility:chevronright" size="x-small" class="row-chevron"></lightning-icon>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                </div>
+            </template>
+        </div>
+
+        <!-- Detail Modal -->
+        <template if:true={showDetailModal}>
+            <div class="modal-backdrop" onclick={closeDetailModal}>
+                <div class="modal-container" onclick={stopPropagation}>
+
+                    <div class="modal-header">
+                        <div class="modal-header-content">
+                            <div class="modal-title-block">
+                                <h2 class="modal-title">{selectedMilestone.name}</h2>
+                                <p class="modal-subtitle">
+                                    {selectedMilestone.groupName} &bull; {selectedMilestone.uiSection}
+                                </p>
+                            </div>
+                            <button class="modal-close-btn" onclick={closeDetailModal}>
+                                <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="modal-body slds-p-around_medium">
+
+                        <!-- Quick Fields -->
+                        <div class="quick-fields slds-grid slds-gutters slds-m-bottom_medium">
+                            <div class="slds-col slds-size_1-of-3">
+                                <lightning-combobox
+                                    label="Status"
+                                    value={selectedMilestone.status}
+                                    options={statusOptions}
+                                    onchange={handleStatusChange}>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3">
+                                <lightning-input
+                                    type="date"
+                                    label="Target Date"
+                                    value={selectedMilestone.targetDate}
+                                    onchange={handleTargetDateChange}>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3">
+                                <lightning-input
+                                    type="text"
+                                    label="Owner"
+                                    value={selectedMilestone.owner}
+                                    onchange={handleOwnerChange}>
+                                </lightning-input>
+                            </div>
+                        </div>
+
+                        <!-- Applicability Tags -->
+                        <div class="applicability-row slds-m-bottom_medium">
+                            <span class="field-label">Applicability:</span>
+                            <div class="applicability-flags">
+                                <template for:each={selectedMilestone.applicability} for:item="tag">
+                                    <span key={tag} class="site-type-tag">{tag}</span>
+                                </template>
+                            </div>
+                            <span class="pathway-tag slds-m-left_small">{selectedMilestone.pathwayApplicability}</span>
+                        </div>
+
+                        <!-- Detail Sections -->
+                        <template for:each={selectedMilestone.sections} for:item="sec">
+                            <div key={sec.id} class="detail-section slds-m-bottom_small">
+                                <div class="section-header" data-section-id={sec.id} onclick={toggleSection}>
+                                    <div class="section-header-left">
+                                        <lightning-icon icon-name={sec.icon} size="x-small" class="section-icon"></lightning-icon>
+                                        <span class="section-name">{sec.name}</span>
+                                        <span class="section-completion">{sec.completionLabel}</span>
+                                    </div>
+                                    <lightning-icon icon-name={sec.chevronIcon} size="x-small"></lightning-icon>
+                                </div>
+                                <template if:true={sec.isExpanded}>
+                                    <div class="section-body slds-p-around_small">
+                                        <div class="slds-grid slds-gutters slds-wrap">
+                                            <template for:each={sec.fields} for:item="fld">
+                                                <div key={fld.id} class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                                    <template if:true={fld.isText}>
+                                                        <lightning-input
+                                                            type="text"
+                                                            label={fld.label}
+                                                            value={fld.value}
+                                                            data-field-id={fld.id}
+                                                            data-section-id={sec.id}
+                                                            onchange={handleFieldChange}
+                                                            required={fld.required}>
+                                                        </lightning-input>
+                                                    </template>
+                                                    <template if:true={fld.isPicklist}>
+                                                        <lightning-combobox
+                                                            label={fld.label}
+                                                            value={fld.value}
+                                                            options={fld.options}
+                                                            data-field-id={fld.id}
+                                                            data-section-id={sec.id}
+                                                            onchange={handleFieldChange}
+                                                            required={fld.required}>
+                                                        </lightning-combobox>
+                                                    </template>
+                                                    <template if:true={fld.isDate}>
+                                                        <lightning-input
+                                                            type="date"
+                                                            label={fld.label}
+                                                            value={fld.value}
+                                                            data-field-id={fld.id}
+                                                            data-section-id={sec.id}
+                                                            onchange={handleFieldChange}>
+                                                        </lightning-input>
+                                                    </template>
+                                                    <template if:true={fld.isBoolean}>
+                                                        <lightning-input
+                                                            type="checkbox"
+                                                            label={fld.label}
+                                                            checked={fld.value}
+                                                            data-field-id={fld.id}
+                                                            data-section-id={sec.id}
+                                                            onchange={handleFieldChange}>
+                                                        </lightning-input>
+                                                    </template>
+                                                    <template if:true={fld.isTextarea}>
+                                                        <lightning-textarea
+                                                            label={fld.label}
+                                                            value={fld.value}
+                                                            data-field-id={fld.id}
+                                                            data-section-id={sec.id}
+                                                            onchange={handleFieldChange}>
+                                                        </lightning-textarea>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                    </div>
+
+                    <!-- Modal Footer -->
+                    <div class="modal-footer slds-p-around_medium">
+                        <lightning-button label="Cancel" onclick={closeDetailModal} class="slds-m-right_small"></lightning-button>
+                        <lightning-button label="Save" variant="neutral" onclick={saveMilestone} class="slds-m-right_small"></lightning-button>
+                        <template if:true={showApprovalButton}>
+                            <lightning-button label="Submit for Approval" variant="brand" onclick={submitForApproval}></lightning-button>
+                        </template>
+                    </div>
+
+                </div>
+            </div>
+        </template>
+
+        <!-- Toast Notification -->
+        <template if:true={showToast}>
+            <div class={toastClass} role="status">
+                <span class="slds-assistive-text">Info</span>
+                <lightning-icon icon-name={toastIcon} size="small" class="toast-icon"></lightning-icon>
+                <div class="slds-notify__content">
+                    <p class="slds-text-heading_small">{toastMessage}</p>
+                </div>
+                <button class="slds-button slds-button_icon slds-button_icon-inverse slds-notify__close" onclick={dismissToast}>
+                    <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                </button>
+            </div>
+        </template>
+
+    </div>
+</template>
