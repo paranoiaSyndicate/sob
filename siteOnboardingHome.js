@@ -163,6 +163,24 @@ navigateToProducts() {
             }
         });
     }
+
+    navigateToCGTMilestoneTracker() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__navItemPage',
+            attributes: {
+                apiName: 'CGT_Milestone_Tracker'
+            }
+        });
+    }
+
+    navigateToCGTNetworkDashboard() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__navItemPage',
+            attributes: {
+                apiName: 'CGT_Network_Dashboard'
+            }
+        });
+    }
     // Add similar navigation methods for:
     // navigateToProducts, navigateToStudies, navigateToContacts, 
     // navigateToActivities, navigateToDocuments, navigateToReports

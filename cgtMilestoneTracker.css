@@ -560,7 +560,6 @@
 
 .section-completion {
     font-size: 0.72rem;
-    color: var(--color-text-secondary);
     background: var(--color-blue-light);
     color: var(--color-blue);
     border-radius: 10px;

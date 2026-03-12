@@ -140,3 +140,40 @@
     border-radius: var(--tile-border-radius);
     overflow: hidden;
 }
+
+/* CGT Card Enhancements */
+.cgt-card {
+    border-left: 4px solid var(--onboarding-purple) !important;
+    min-height: 180px;
+}
+
+.cgt-card:hover {
+    background: linear-gradient(135deg, #6a11cb, #2575fc) !important;
+}
+
+.cgt-icon {
+    --slds-c-icon-color-foreground: var(--onboarding-purple) !important;
+}
+
+.cgt-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.cgt-tag {
+    display: inline-block;
+    background: #f0e6ff;
+    color: var(--onboarding-purple);
+    border: 1px solid #d4b3ff;
+    border-radius: 12px;
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.cgt-card:hover .cgt-tag {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border-color: rgba(255,255,255,0.4);
+}

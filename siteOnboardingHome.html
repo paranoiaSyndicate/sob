@@ -152,6 +152,57 @@
                     </div>
                 </lightning-card>
             </section>
+
+            <!-- CGT Milestone Tracking Section -->
+            <section class="slds-m-bottom_x-large">
+                <lightning-card title="CGT Milestone Tracking" icon-name="standard:metrics" class="slds-card_boundary">
+                    <div class="slds-p-around_medium">
+                        <div class="workflow-container slds-grid slds-wrap slds-gutters">
+                            <!-- Milestone Tracker -->
+                            <div class="slds-col slds-size_12 slds-medium-size_6">
+                                <div class="workflow-card cgt-card" onclick={navigateToCGTMilestoneTracker}>
+                                    <div class="icon-container">
+                                        <lightning-icon icon-name="standard:knowledge" size="large" class="workflow-icon cgt-icon"></lightning-icon>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="slds-text-heading_small">CGT Site Milestone Tracker</div>
+                                        <div class="slds-text-body_small slds-m-top_xx-small">Track 31 milestones across 7 lifecycle phases for Supply, Apheresis &amp; Infusion sites</div>
+                                        <div class="cgt-tag-row slds-m-top_x-small">
+                                            <span class="cgt-tag">31 Milestones</span>
+                                            <span class="cgt-tag">7 Phases</span>
+                                            <span class="cgt-tag">Section Forms</span>
+                                        </div>
+                                    </div>
+                                    <div class="help-container">
+                                        <lightning-helptext content="Track CGT site milestones with section-based forms and workflow automation" icon-name="utility:info"></lightning-helptext>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Network Dashboard -->
+                            <div class="slds-col slds-size_12 slds-medium-size_6">
+                                <div class="workflow-card cgt-card" onclick={navigateToCGTNetworkDashboard}>
+                                    <div class="icon-container">
+                                        <lightning-icon icon-name="standard:dashboard" size="large" class="workflow-icon cgt-icon"></lightning-icon>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="slds-text-heading_small">CGT Network Command Center</div>
+                                        <div class="slds-text-body_small slds-m-top_xx-small">Executive view of network capacity, phase completion, bottlenecks and site activation metrics</div>
+                                        <div class="cgt-tag-row slds-m-top_x-small">
+                                            <span class="cgt-tag">Network Overview</span>
+                                            <span class="cgt-tag">KPIs</span>
+                                            <span class="cgt-tag">Alerts</span>
+                                        </div>
+                                    </div>
+                                    <div class="help-container">
+                                        <lightning-helptext content="Executive dashboard with real-time network capacity and milestone completion metrics" icon-name="utility:info"></lightning-helptext>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </lightning-card>
+            </section>
         </template>
         <template if:true={isLoading}>
             <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
