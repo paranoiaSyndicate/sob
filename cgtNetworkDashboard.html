@@ -1,0 +1,197 @@
+<template>
+    <div class="cgt-dashboard">
+
+        <!-- Hero Section -->
+        <div class="dashboard-hero">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <lightning-icon icon-name="standard:metrics" size="large" class="hero-icon"></lightning-icon>
+                    <div class="hero-text">
+                        <h1 class="hero-title">CGT Network Command Center</h1>
+                        <p class="hero-subtitle">Executive visibility across all Cell &amp; Gene Therapy sites</p>
+                    </div>
+                </div>
+                <div class="hero-meta">
+                    <span class="hero-timestamp">Last updated: {lastUpdated}</span>
+                    <span class="hero-badge">
+                        <lightning-icon icon-name="utility:wifi" size="x-small" class="badge-icon"></lightning-icon>
+                        Live
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="dash-filter-bar slds-p-around_medium">
+            <div class="dash-filter-inner">
+                <lightning-combobox
+                    label="Site Type"
+                    value={selectedSiteType}
+                    options={siteTypeOptions}
+                    onchange={handleSiteTypeChange}
+                    class="dash-combo">
+                </lightning-combobox>
+                <lightning-combobox
+                    label="Pathway"
+                    value={selectedPathway}
+                    options={pathwayOptions}
+                    onchange={handlePathwayChange}
+                    class="dash-combo">
+                </lightning-combobox>
+                <div class="filter-spacer"></div>
+                <lightning-button
+                    label="Refresh Data"
+                    icon-name="utility:refresh"
+                    variant="neutral"
+                    onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-row slds-p-horizontal_medium slds-p-bottom_medium">
+            <template for:each={kpiCards} for:item="kpi">
+                <div key={kpi.id} class={kpi.cardClass}>
+                    <div class="kpi-icon-wrap">
+                        <lightning-icon icon-name={kpi.icon} size="small" class="kpi-icon"></lightning-icon>
+                    </div>
+                    <div class="kpi-body">
+                        <div class="kpi-value">{kpi.value}</div>
+                        <div class="kpi-label">{kpi.label}</div>
+                        <div class="kpi-trend">
+                            <lightning-icon icon-name={kpi.trendIcon} size="x-small" class="trend-icon"></lightning-icon>
+                            <span class="kpi-trend-text">{kpi.trend}</span>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="dash-grid slds-p-horizontal_medium slds-p-bottom_medium">
+
+            <!-- Left Column: Phase Completion + Site Distribution -->
+            <div class="dash-col-main">
+
+                <!-- Phase Completion -->
+                <div class="dash-card slds-m-bottom_medium">
+                    <div class="dash-card-header">
+                        <h2 class="dash-card-title">
+                            <lightning-icon icon-name="utility:chart" size="x-small" class="card-title-icon"></lightning-icon>
+                            Milestone Completion by Phase
+                        </h2>
+                        <span class="dash-card-meta">{filteredSiteCount} sites</span>
+                    </div>
+                    <div class="phase-table slds-p-around_medium">
+                        <template for:each={phaseCompletionData} for:item="phase">
+                            <div key={phase.id} class="phase-row">
+                                <div class="phase-row-label">
+                                    <lightning-icon icon-name={phase.icon} size="x-small" class="phase-icon"></lightning-icon>
+                                    <span class="phase-name">{phase.name}</span>
+                                </div>
+                                <div class="phase-row-bar">
+                                    <lightning-progress-bar value={phase.completionPct} size="medium"></lightning-progress-bar>
+                                </div>
+                                <div class="phase-row-stats">
+                                    <span class="phase-pct">{phase.completionLabel}</span>
+                                    <span class="phase-count">{phase.countLabel}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Site Type Distribution -->
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h2 class="dash-card-title">
+                            <lightning-icon icon-name="utility:hierarchy" size="x-small" class="card-title-icon"></lightning-icon>
+                            Site Type Distribution
+                        </h2>
+                    </div>
+                    <div class="distribution-grid slds-p-around_medium">
+                        <template for:each={siteTypeDistribution} for:item="dist">
+                            <div key={dist.id} class={dist.cardClass}>
+                                <div class="dist-icon-wrap">
+                                    <lightning-icon icon-name={dist.icon} size="medium" class="dist-icon"></lightning-icon>
+                                </div>
+                                <div class="dist-count">{dist.count}</div>
+                                <div class="dist-label">{dist.label}</div>
+                                <div class="dist-activation">
+                                    <span class="dist-pct">{dist.activationLabel}</span>
+                                    <span class="dist-activated-text">activated</span>
+                                </div>
+                                <lightning-progress-bar value={dist.activationPct} size="x-small" class="dist-bar"></lightning-progress-bar>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Sites Requiring Action + Recent Activity -->
+            <div class="dash-col-side">
+
+                <!-- Sites Requiring Action -->
+                <div class="dash-card slds-m-bottom_medium">
+                    <div class="dash-card-header">
+                        <h2 class="dash-card-title">
+                            <lightning-icon icon-name="utility:warning" size="x-small" class="card-title-icon card-title-icon--warning"></lightning-icon>
+                            Sites Requiring Action
+                        </h2>
+                        <span class="dash-card-badge-red">{actionSiteCount} sites</span>
+                    </div>
+                    <div class="action-list">
+                        <template for:each={sitesRequiringAction} for:item="site">
+                            <div key={site.id} class="action-item">
+                                <div class="action-item-left">
+                                    <span class={site.statusBadgeClass}>{site.status}</span>
+                                    <div class="action-site-info">
+                                        <span class="action-site-name">{site.name}</span>
+                                        <span class="action-site-meta">{site.siteType} &bull; {site.pathway}</span>
+                                    </div>
+                                </div>
+                                <div class="action-item-right">
+                                    <span class="days-blocked-label">{site.daysBlockedLabel}</span>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:false={hasSitesRequiringAction}>
+                            <div class="empty-state slds-p-around_medium">
+                                <lightning-icon icon-name="utility:check" size="medium" class="empty-icon"></lightning-icon>
+                                <p class="empty-text">No sites require immediate action</p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <h2 class="dash-card-title">
+                            <lightning-icon icon-name="utility:clock" size="x-small" class="card-title-icon"></lightning-icon>
+                            Recent Activity
+                        </h2>
+                    </div>
+                    <div class="activity-timeline slds-p-around_medium">
+                        <template for:each={recentActivity} for:item="act">
+                            <div key={act.id} class="timeline-item">
+                                <div class="timeline-dot-wrap">
+                                    <div class={act.dotClass}></div>
+                                    <div class="timeline-line"></div>
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-title">{act.milestoneName}</div>
+                                    <div class="timeline-meta">{act.siteName} &bull; {act.date}</div>
+                                    <span class={act.statusBadgeClass}>{act.status}</span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</template>

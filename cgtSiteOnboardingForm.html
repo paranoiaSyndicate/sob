@@ -1,0 +1,226 @@
+<template>
+    <!-- Custom Toast Notification -->
+    <template if:true={_toast.show}>
+        <div class={_toast.cssClass} role="status">
+            <div class="toast-content">
+                <span class="toast-title">{_toast.title}</span>
+                <span class="toast-message">{_toast.message}</span>
+            </div>
+            <button class="toast-close" onclick={dismissToast} title="Dismiss">&#x2715;</button>
+        </div>
+    </template>
+
+    <div class="form-wrapper">
+
+        <!-- ── Header ── -->
+        <div class="form-header">
+            <div class="header-inner">
+                <lightning-icon
+                    icon-name="utility:identity"
+                    size="large"
+                    alternative-text="CGT Onboarding"
+                    class="header-icon">
+                </lightning-icon>
+                <div class="header-text">
+                    <h1 class="header-title">CGT Commercial Site Onboarding Form</h1>
+                    <p class="header-subtitle">Complete all applicable sections. Fields shown are based on site type and pathway.</p>
+                </div>
+                <div class="header-badges">
+                    <span class={siteTypeBadgeClass}>{_siteType}</span>
+                    <span class={pathwayBadgeClass}>{_pathway}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Toolbar ── -->
+        <div class="form-toolbar">
+            <div class="progress-info">
+                <span class="progress-label">{overallProgressLabel}</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" style={progressBarStyle}></div>
+                </div>
+            </div>
+            <div class="toolbar-actions">
+                <lightning-button
+                    label="Expand All"
+                    onclick={handleExpandAll}
+                    class="toolbar-btn">
+                </lightning-button>
+                <lightning-button
+                    label="Collapse All"
+                    onclick={handleCollapseAll}
+                    class="toolbar-btn">
+                </lightning-button>
+            </div>
+        </div>
+
+        <!-- ── Sections ── -->
+        <div class="sections-container">
+            <template for:each={sections} for:item="sec">
+                <div class="section-card" key={sec.id}>
+
+                    <!-- Section Header -->
+                    <div class="section-header"
+                        data-section-id={sec.id}
+                        onclick={toggleSection}
+                        role="button"
+                        tabindex="0">
+                        <lightning-icon
+                            icon-name={sec.icon}
+                            size="small"
+                            alternative-text={sec.name}
+                            class="section-icon">
+                        </lightning-icon>
+                        <span class="section-name">{sec.name}</span>
+                        <span class={sec.badgeClass}>{sec.completionLabel}</span>
+                        <lightning-icon
+                            icon-name={sec.chevronIcon}
+                            size="x-small"
+                            alternative-text="toggle"
+                            class="chevron-icon">
+                        </lightning-icon>
+                    </div>
+
+                    <!-- Section Body -->
+                    <template if:true={sec.isExpanded}>
+                        <div class="section-body">
+
+                            <!-- Not applicable message -->
+                            <template if:true={sec.hasNoApplicableFields}>
+                                <p class="not-applicable-msg">
+                                    <lightning-icon icon-name="utility:info" size="x-small" class="not-applicable-icon"></lightning-icon>
+                                    Not applicable for {_siteType}
+                                </p>
+                            </template>
+
+                            <!-- Fields grid -->
+                            <template if:true={sec.hasApplicableFields}>
+                                <div class="fields-grid">
+                                    <template for:each={sec.fields} for:item="fld">
+                                        <div class="field-item" key={fld.id}>
+
+                                            <template if:true={fld.isText}>
+                                                <lightning-input
+                                                    type="text"
+                                                    label={fld.label}
+                                                    value={fld.value}
+                                                    required={fld.required}
+                                                    data-field-id={fld.id}
+                                                    data-section-id={sec.id}
+                                                    onchange={handleFieldChange}>
+                                                </lightning-input>
+                                            </template>
+
+                                            <template if:true={fld.isPicklist}>
+                                                <lightning-combobox
+                                                    label={fld.label}
+                                                    value={fld.value}
+                                                    options={fld.options}
+                                                    required={fld.required}
+                                                    placeholder="-- Select --"
+                                                    data-field-id={fld.id}
+                                                    data-section-id={sec.id}
+                                                    onchange={handleFieldChange}>
+                                                </lightning-combobox>
+                                            </template>
+
+                                            <template if:true={fld.isDate}>
+                                                <lightning-input
+                                                    type="date"
+                                                    label={fld.label}
+                                                    value={fld.value}
+                                                    required={fld.required}
+                                                    data-field-id={fld.id}
+                                                    data-section-id={sec.id}
+                                                    onchange={handleFieldChange}>
+                                                </lightning-input>
+                                            </template>
+
+                                            <template if:true={fld.isCheckbox}>
+                                                <lightning-input
+                                                    type="checkbox"
+                                                    label={fld.label}
+                                                    checked={fld.value}
+                                                    required={fld.required}
+                                                    data-field-id={fld.id}
+                                                    data-section-id={sec.id}
+                                                    onchange={handleFieldChange}>
+                                                </lightning-input>
+                                            </template>
+
+                                            <template if:true={fld.isNumber}>
+                                                <lightning-input
+                                                    type="number"
+                                                    label={fld.label}
+                                                    value={fld.value}
+                                                    required={fld.required}
+                                                    data-field-id={fld.id}
+                                                    data-section-id={sec.id}
+                                                    onchange={handleFieldChange}>
+                                                </lightning-input>
+                                            </template>
+
+                                            <template if:true={fld.isTextarea}>
+                                                <lightning-textarea
+                                                    label={fld.label}
+                                                    value={fld.value}
+                                                    required={fld.required}
+                                                    data-field-id={fld.id}
+                                                    data-section-id={sec.id}
+                                                    onchange={handleFieldChange}>
+                                                </lightning-textarea>
+                                            </template>
+
+                                            <template if:true={fld.isCurrency}>
+                                                <lightning-input
+                                                    type="number"
+                                                    formatter="currency"
+                                                    label={fld.label}
+                                                    value={fld.value}
+                                                    required={fld.required}
+                                                    data-field-id={fld.id}
+                                                    data-section-id={sec.id}
+                                                    onchange={handleFieldChange}>
+                                                </lightning-input>
+                                            </template>
+
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+
+                        </div>
+                    </template>
+
+                </div>
+            </template>
+        </div>
+
+        <!-- ── Footer ── -->
+        <div class="form-footer">
+            <lightning-button
+                label="Cancel"
+                onclick={handleCancel}
+                class="footer-cancel-btn">
+            </lightning-button>
+            <div class="footer-right-actions">
+                <lightning-button
+                    label="Save"
+                    variant="neutral"
+                    disabled={_isSaving}
+                    onclick={handleSave}
+                    class="footer-save-btn">
+                </lightning-button>
+                <template if:true={showSubmitForApproval}>
+                    <lightning-button
+                        label="Submit for Approval"
+                        variant="brand"
+                        onclick={handleSubmitForApproval}
+                        class="footer-submit-btn">
+                    </lightning-button>
+                </template>
+            </div>
+        </div>
+
+    </div>
+</template>

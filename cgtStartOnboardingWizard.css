@@ -1,0 +1,265 @@
+/* ── Wrapper ──────────────────────────────────────────────────────────────── */
+.wizard-wrapper {
+    background: #f3f6f9;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+}
+
+/* ── Step indicator ──────────────────────────────────────────────────────── */
+.wizard-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    gap: 0;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #dddbda;
+    color: #706e6b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.step-active .step-number {
+    background: #5867e8;
+    color: white;
+}
+
+.step-label {
+    font-size: 0.75rem;
+    color: #706e6b;
+    white-space: nowrap;
+}
+
+.step-active .step-label {
+    color: #5867e8;
+    font-weight: 600;
+}
+
+.step-connector {
+    height: 2px;
+    width: 80px;
+    background: #dddbda;
+    margin-bottom: 18px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.wizard-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, #5867e8 0%, #9c27b0 100%);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    color: white;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(88, 103, 232, 0.35);
+}
+
+.wizard-header-icon {
+    --slds-c-icon-color-background: rgba(255,255,255,0.2) !important;
+    --slds-c-icon-color-foreground: white !important;
+    border-radius: 12px;
+    padding: 0.5rem;
+    flex-shrink: 0;
+}
+
+.wizard-title {
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 0.25rem;
+}
+
+.wizard-subtitle {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+}
+
+/* ── Site type card grid ──────────────────────────────────────────────────── */
+.site-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 800px) {
+    .site-type-grid { grid-template-columns: 1fr; }
+}
+
+.type-card {
+    background: white;
+    border: 2px solid #dddbda;
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    user-select: none;
+}
+
+.type-card:hover {
+    border-color: #5867e8;
+    box-shadow: 0 6px 18px rgba(88, 103, 232, 0.18);
+    transform: translateY(-3px);
+}
+
+.type-card--selected {
+    border-color: #5867e8;
+    background: linear-gradient(135deg, #f0f2ff 0%, #faf5ff 100%);
+    box-shadow: 0 6px 24px rgba(88, 103, 232, 0.22);
+}
+
+.type-card-icon-wrap {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #5867e8, #9c27b0);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.type-card-icon {
+    --slds-c-icon-color-foreground: white !important;
+    --slds-c-icon-color-background: transparent !important;
+}
+
+.type-card-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #032d60;
+    margin: 0;
+}
+
+.type-card-desc {
+    font-size: 0.8125rem;
+    color: #54698d;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.type-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.type-card-tags li {
+    background: #e8f4ff;
+    color: #0070d2;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+.type-card--selected .type-card-tags li {
+    background: #dde0ff;
+    color: #5867e8;
+}
+
+.selected-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #5867e8;
+    color: white;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+/* ── Selection summary ───────────────────────────────────────────────────── */
+.selection-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #e8f4ff;
+    border: 1px solid #b3d4ff;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #032d60;
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+}
+
+.summary-icon {
+    --slds-c-icon-color-foreground: #0070d2 !important;
+    flex-shrink: 0;
+}
+
+/* ── Footer buttons ──────────────────────────────────────────────────────── */
+.wizard-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* ── Error banner ────────────────────────────────────────────────────────── */
+.error-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff1f0;
+    border: 1px solid #ffb3b0;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: #c23934;
+    font-size: 0.875rem;
+    margin-top: 1rem;
+}
+
+.error-icon {
+    --slds-c-icon-color-foreground: #c23934 !important;
+    flex-shrink: 0;
+}
+
+/* ── Spinner overlay ────────────────────────────────────────────────────── */
+.spinner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 100;
+}
+
+.spinner-label {
+    color: #5867e8;
+    font-weight: 600;
+    font-size: 0.9375rem;
+}

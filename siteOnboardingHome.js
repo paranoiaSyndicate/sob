@@ -163,6 +163,43 @@ navigateToProducts() {
             }
         });
     }
+
+    navigateToCGTMilestoneTracker() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__navItemPage',
+            attributes: {
+                apiName: 'CGT_Milestone_Tracker'
+            }
+        });
+    }
+
+    navigateToCGTNetworkDashboard() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__navItemPage',
+            attributes: {
+                apiName: 'CGT_Network_Dashboard'
+            }
+        });
+    }
+
+    openWizard() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__navItemPage',
+            attributes: {
+                apiName: 'CGT_Start_Onboarding'
+            }
+        });
+    }
+
+    navigateToCGTSites() {
+        this[NavigationMixin.Navigate]({
+            type: 'standard__objectPage',
+            attributes: {
+                objectApiName: 'CGT_Site__c',
+                actionName: 'list'
+            }
+        });
+    }
     // Add similar navigation methods for:
     // navigateToProducts, navigateToStudies, navigateToContacts, 
     // navigateToActivities, navigateToDocuments, navigateToReports

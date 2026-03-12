@@ -1,0 +1,388 @@
+/* ── Form wrapper ─────────────────────────────────────────────────────────── */
+.form-wrapper {
+    background: #f3f3f3;
+    min-height: 100vh;
+    padding-bottom: 80px; /* room for fixed footer */
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+.form-header {
+    background: linear-gradient(135deg, #3a1a6b 0%, #1a56db 100%);
+    color: #ffffff;
+    padding: 24px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.header-icon {
+    flex-shrink: 0;
+    --lwc-colorTextIconDefault: #ffffff;
+}
+
+.header-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.header-title {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.header-subtitle {
+    margin: 0;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.header-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+/* ── Site-type badge ──────────────────────────────────────────────────────── */
+.site-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.site-badge--supply    { background: #0e7490; } /* teal   */
+.site-badge--apheresis { background: #6d28d9; } /* purple */
+.site-badge--infusion  { background: #1a56db; } /* blue   */
+
+/* ── Pathway badge ────────────────────────────────────────────────────────── */
+.pathway-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.pathway-badge--commercial { background: #057a55; } /* green */
+.pathway-badge--clinical   { background: #1a56db; } /* blue  */
+
+/* ── Toolbar ──────────────────────────────────────────────────────────────── */
+.form-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 96px; /* header height */
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    flex-wrap: wrap;
+}
+
+.progress-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 180px;
+}
+
+.progress-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #374151;
+    white-space: nowrap;
+    min-width: 90px;
+}
+
+.progress-bar-track {
+    flex: 1;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1a56db, #6d28d9);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    min-width: 2px;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.toolbar-btn {
+    margin: 0;
+}
+
+/* ── Sections container ────────────────────────────────────────────────────── */
+.sections-container {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ── Section card ─────────────────────────────────────────────────────────── */
+.section-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.section-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Section header ───────────────────────────────────────────────────────── */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: #ffffff;
+    transition: background 0.15s ease;
+    outline: none;
+}
+
+.section-header:hover,
+.section-header:focus-visible {
+    background: #f0f4ff;
+}
+
+.section-icon {
+    flex-shrink: 0;
+    --lwc-colorTextIconDefault: #4a2c6e;
+}
+
+.section-name {
+    flex: 1;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.chevron-icon {
+    flex-shrink: 0;
+    --lwc-colorTextIconDefault: #9ca3af;
+    transition: transform 0.2s ease;
+}
+
+/* ── Completion badge ─────────────────────────────────────────────────────── */
+.completion-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.completion-badge--complete {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.completion-badge--partial {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
+
+.completion-badge--empty {
+    background: #f3f4f6;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+}
+
+/* ── Section body ─────────────────────────────────────────────────────────── */
+.section-body {
+    padding: 20px 24px 24px;
+    border-top: 1px solid #f3f4f6;
+    animation: fadeSlideIn 0.18s ease;
+}
+
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Not-applicable message ───────────────────────────────────────────────── */
+.not-applicable-msg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #9ca3af;
+    font-style: italic;
+    font-size: 0.875rem;
+    margin: 0;
+    padding: 8px 0;
+}
+
+.not-applicable-icon {
+    --lwc-colorTextIconDefault: #9ca3af;
+    flex-shrink: 0;
+}
+
+/* ── Fields grid ──────────────────────────────────────────────────────────── */
+.fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+    align-items: start;
+}
+
+.field-item {
+    min-width: 0;
+}
+
+/* Full-width fields: textarea spans both columns */
+.field-item:has(lightning-textarea) {
+    grid-column: 1 / -1;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+.form-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 32px;
+    background: #ffffff;
+    border-top: 2px solid #e5e7eb;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 300;
+}
+
+.footer-cancel-btn {
+    margin: 0;
+}
+
+.footer-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-save-btn,
+.footer-submit-btn {
+    margin: 0;
+}
+
+/* ── Custom in-component toast ────────────────────────────────────────────── */
+.custom-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 280px;
+    max-width: 400px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    border-left: 5px solid #9ca3af;
+    animation: toastIn 0.25s ease;
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+.custom-toast--success { border-left-color: #057a55; }
+.custom-toast--error   { border-left-color: #e02424; }
+.custom-toast--warning { border-left-color: #d97706; }
+.custom-toast--info    { border-left-color: #1a56db; }
+
+.toast-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.toast-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.toast-message {
+    font-size: 0.8125rem;
+    color: #4b5563;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #9ca3af;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+}
+
+.toast-close:hover {
+    color: #374151;
+}
+
+/* ── Responsive: single column on narrow screens ──────────────────────────── */
+@media (max-width: 640px) {
+    .form-header  { padding: 16px; }
+    .form-toolbar { padding: 8px 16px; top: 84px; }
+    .sections-container { padding: 0 12px; margin: 12px auto; }
+    .section-body { padding: 14px 14px 18px; }
+    .fields-grid  { grid-template-columns: 1fr; }
+    .form-footer  { padding: 10px 16px; }
+    .header-title { font-size: 1.125rem; }
+    .custom-toast { right: 12px; left: 12px; max-width: none; min-width: 0; }
+}
