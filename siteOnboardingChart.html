@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Top Priority Centers Onboarding Progress" class="chart-card">
+        <div class="chart-container">
+            <div class="chart-wrapper" style="position: relative; width: 100%;">
+                <canvas lwc:dom="manual" class="chart-canvas" width="800" height={dynamicHeight}></canvas>
+                <!-- Overlay for the Pre-Activation Threshold Line -->
+                <div class="threshold-line" style="position: sticky; top: 0; left: 80%; height: 100%; width: 2px; background-color: #0070d2; z-index: 1;"></div>
+                <div class="threshold-label" style="position: sticky; top: 0; left: calc(80% + 5px); font-size: 10px; color: #0070d2;">
+                    Pre-Activation Threshold (80%)
+                </div>
+                <!-- Overlay for overall percentage labels -->
+                <template for:each={percentageLabels} for:item="label">
+                    <div key={label.siteName} class="percentage-label" style={label.style}>
+                        {label.percentage}%
+                    </div>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

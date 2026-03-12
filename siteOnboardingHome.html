@@ -1,0 +1,160 @@
+<template>
+    <div class="slds-p-around_large slds-theme_default">
+        <!-- Welcome Banner -->
+        <section class="welcome-banner slds-m-bottom_large">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="slds-text-heading_large slds-text-color_inverse slds-m-bottom_x-small">Site Onboarding Portal</div>
+                    <div class="slds-text-body_large slds-text-color_inverse-weak">Streamline clinical and commercial site onboarding processes from initiation to activation.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard and Reports Section -->
+        <section class="slds-m-bottom_x-large">
+            <lightning-card title="Dashboard and Reports" icon-name="standard:dashboard" class="slds-card_boundary">
+                <div class="slds-p-around_medium">
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <div class="slds-col slds-size_12 slds-small-size_6 slds-medium-size_4">
+                            <lightning-tile 
+                                href="#" 
+                                label="Clinical Onboarding Status" 
+                                icon-name="standard:clinical_goal" 
+                                class="dashboard-tile"
+                                onclick={navigateToClinicalDashboard}>
+                            </lightning-tile>
+                        </div>
+                        <div class="slds-col slds-size_12 slds-small-size_6 slds-medium-size_4">
+                            <lightning-tile 
+                                href="#" 
+                                label="Commercial Onboarding Status" 
+                                icon-name="standard:business_goal" 
+                                class="dashboard-tile"
+                                onclick={navigateToCommercialDashboard}>
+                            </lightning-tile>
+                        </div>
+                        <div class="slds-col slds-size_12 slds-small-size_6 slds-medium-size_4">
+                            <lightning-tile 
+                                href="#" 
+                                label="Onboarding Reports" 
+                                icon-name="standard:report" 
+                                class="dashboard-tile"
+                                onclick={navigateToReportsTab}>
+                            </lightning-tile>
+                        </div>
+                    </div>
+                </div>
+            </lightning-card>
+        </section>
+
+        <template if:false={isLoading}>
+            <!-- Manage Records Section -->
+            <section class="slds-m-bottom_x-large">
+                <lightning-card title="Manage Records" icon-name="standard:data_model" class="slds-card_boundary">
+                    <div class="slds-p-around_medium">
+                        <div class="slds-grid slds-wrap slds-gutters">
+                            <div class="slds-col slds-size_12 slds-small-size_6 slds-medium-size_4 slds-large-size_3">
+                                <lightning-tile 
+                                    href="#" 
+                                    label={labels.products} 
+                                    icon-name="standard:product" 
+                                    class="record-tile"
+                                    onclick={navigateToProducts}>
+                                </lightning-tile>
+                            </div>
+                            <div class="slds-col slds-size_12 slds-small-size_6 slds-medium-size_4 slds-large-size_3">
+                                <lightning-tile 
+                                    href="#" 
+                                    label={labels.studies} 
+                                    icon-name="standard Britostandard:topic" 
+                                    class="record-tile"
+                                    onclick={navigateToStudies}>
+                                </lightning-tile>
+                            </div>
+                            <div class="slds-col slds-size_12 slds-small-size_6 slds-medium-size_4 slds-large-size_3">
+                                <lightning-tile 
+                                    href="#" 
+                                    label={labels.sites} 
+                                    icon-name="standard:account" 
+                                    class="record-tile"
+                                    onclick={navigateToSites}>
+                                </lightning-tile>
+                            </div>
+                            <div class="slds-col slds-size_12 slds-small-size_6 slds-medium-size_4 slds-large-size_3">
+                                <lightning-tile 
+                                    href="#" 
+                                    label={labels.contacts} 
+                                    icon-name="standard:contact" 
+                                    class="record-tile"
+                                    onclick={navigateToContacts}>
+                                </lightning-tile>
+                            </div>
+                            <div class="slds-col slds-size_12 slds-small-size_6 slds-medium-size_4 slds-large-size_3">
+                                <lightning-tile 
+                                    href="#" 
+                                    label={labels.activities} 
+                                    icon-name="standard:task" 
+                                    class="record-tile"
+                                    onclick={navigateToActivities}>
+                                </lightning-tile>
+                            </div>
+                            <div class="slds-col slds-size_12 slds-small-size_6 slds-medium-size_4 slds-large-size_3">
+                                <lightning-tile 
+                                    href="#" 
+                                    label={labels.documents} 
+                                    icon-name="standard:document" 
+                                    class="record-tile"
+                                    onclick={navigateToDocuments}>
+                                </lightning-tile>
+                            </div>
+                        </div>
+                    </div>
+                </lightning-card>
+            </section>
+
+            <!-- Workflow Management Section -->
+            <section class="slds-m-bottom_x-large">
+                <lightning-card title="Workflow Management" icon-name="standard:flow" class="slds-card_boundary">
+                    <div class="slds-p-around_medium">
+                        <div class="workflow-container slds-grid slds-wrap slds-gutters">
+                            <!-- Clinical Onboarding -->
+                            <div class="slds-col slds-size_12 slds-medium-size_6">
+                                <div class="workflow-card" onclick={navigateToClinicalOnboarding}>
+                                    <div class="icon-container">
+                                        <lightning-icon icon-name="standard:record" size="large" class="workflow-icon"></lightning-icon>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="slds-text-heading_small">{labels.clinicalOnboarding}</div>
+                                        <div class="slds-text-body_small slds-m-top_xx-small">Manage clinical site onboarding workflow</div>
+                                    </div>
+                                    <div class="help-container">
+                                        <lightning-helptext content="Track clinical site onboarding progress through stages" icon-name="utility:info"></lightning-helptext>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Commercial Onboarding -->
+                            <div class="slds-col slds-size_12 slds-medium-size_6">
+                                <div class="workflow-card" onclick={navigateToCommercialOnboarding}>
+                                    <div class="icon-container">
+                                        <lightning-icon icon-name="standard:record" size="large" class="workflow-icon"></lightning-icon>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="slds-text-heading_small">{labels.commercialOnboarding}</div>
+                                        <div class="slds-text-body_small slds-m-top_xx-small">Manage commercial site onboarding workflow</div>
+                                    </div>
+                                    <div class="help-container">
+                                        <lightning-helptext content="Track commercial site onboarding progress through stages" icon-name="utility:info"></lightning-helptext>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </lightning-card>
+            </section>
+        </template>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+    </div>
+</template>

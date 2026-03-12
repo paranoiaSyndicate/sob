@@ -1,0 +1,142 @@
+:host {
+    --onboarding-blue: #0070d2;
+    --onboarding-purple: #9c27b0;
+    --onboarding-green: #4caf50;
+    --onboarding-gradient: linear-gradient(135deg, var(--onboarding-blue), var(--onboarding-purple));
+    --tile-border-radius: 8px;
+    --hover-transition: all 0.3s ease;
+    --metric-tile-height: 100px;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+    background: var(--onboarding-gradient);
+    padding: 2rem;
+    border-radius: var(--tile-border-radius);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+/* Record Tiles */
+.record-tile, .dashboard-tile {
+    border: 1px solid #dddbda;
+    border-radius: var(--tile-border-radius);
+    transition: var(--hover-transition);
+    padding: 1rem;
+    height: 100%;
+    cursor: pointer;
+	 display: flex; /* Use flexbox to center content */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    text-align: center; /* Ensure text is centered */
+}
+:host .record-tile .slds-tile__title {
+    font-weight: 600; /* Slightly bold (normal is 400, bold is 700) */
+}
+.record-tile:hover, .dashboard-tile:hover {
+    background-color: #f3f6f9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    border-color: var(--onboarding-blue);
+}
+
+/* Workflow Cards */
+.workflow-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.workflow-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid #dddbda;
+    border-left: 4px solid var(--onboarding-blue);
+    border-radius: var(--tile-border-radius);
+    padding: 1.5rem;
+    height: 100%;
+    cursor: pointer;
+    transition: var(--hover-transition);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    min-height: 160px;
+}
+
+.icon-container {
+    margin-bottom: 1rem;
+    background: #f3f6f9;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.workflow-icon {
+    --slds-c-icon-color-foreground: var(--onboarding-blue) !important;
+    --slds-c-icon-color-background: transparent !important;
+}
+
+.workflow-card:hover {
+    background: var(--onboarding-blue);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    border-color: white;
+}
+
+.workflow-card:hover .card-content .slds-text-heading_small,
+.workflow-card:hover .card-content .slds-text-body_small {
+    color: white !important;
+}
+
+.workflow-card:hover .icon-container {
+    background-color: white;
+}
+
+/* Dashboard Card */
+.dashboard-card {
+    border-radius: var(--tile-border-radius);
+    overflow: hidden;
+}
+
+.chart-container {
+    height: 300px;
+    position: relative;
+    background-color: #f8fbfe;
+    border-radius: var(--tile-border-radius);
+    padding: 1rem;
+}
+
+/* Metric Tiles */
+.metric-tile {
+    background: #f8fbfe;
+    border-radius: var(--tile-border-radius);
+    padding: 1rem;
+    text-align: center;
+    border-left: 4px solid var(--onboarding-blue);
+    height: var(--metric-tile-height);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.metric-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--onboarding-blue);
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    color: #54698d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Card Styling */
+.slds-card_boundary {
+    border-radius: var(--tile-border-radius);
+    overflow: hidden;
+}
