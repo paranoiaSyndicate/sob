@@ -1,0 +1,909 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>CGT Site</label>
+    <pluralLabel>CGT Sites</pluralLabel>
+    <nameField>
+        <type>Text</type>
+        <label>Site Name</label>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 1 – IDENTITY / CORE
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Site_Type__c</fullName>
+        <label>Site Type</label>
+        <type>Picklist</type>
+        <required>true</required>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Supply Site</fullName><label>Supply Site</label><default>false</default></value>
+                <value><fullName>Apheresis Site</fullName><label>Apheresis Site</label><default>false</default></value>
+                <value><fullName>Infusion Site</fullName><label>Infusion Site</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Pathway__c</fullName>
+        <label>Pathway</label>
+        <type>Picklist</type>
+        <required>true</required>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Commercial</fullName><label>Commercial</label><default>true</default></value>
+                <value><fullName>Clinical</fullName><label>Clinical</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Site_ID__c</fullName>
+        <label>Site ID</label>
+        <type>Text</type>
+        <length>18</length>
+        <externalId>true</externalId>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Region__c</fullName>
+        <label>Region</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Northeast</fullName><label>Northeast</label><default>false</default></value>
+                <value><fullName>Southeast</fullName><label>Southeast</label><default>false</default></value>
+                <value><fullName>Midwest</fullName><label>Midwest</label><default>false</default></value>
+                <value><fullName>Southwest</fullName><label>Southwest</label><default>false</default></value>
+                <value><fullName>West</fullName><label>West</label><default>false</default></value>
+                <value><fullName>International</fullName><label>International</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>NPI_Number__c</fullName>
+        <label>NPI Number</label>
+        <type>Text</type>
+        <length>10</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Indication__c</fullName>
+        <label>Indication</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>DLBCL</fullName><label>DLBCL</label><default>false</default></value>
+                <value><fullName>ALL</fullName><label>ALL</label><default>false</default></value>
+                <value><fullName>MM</fullName><label>MM (Multiple Myeloma)</label><default>false</default></value>
+                <value><fullName>FL</fullName><label>FL (Follicular Lymphoma)</label><default>false</default></value>
+                <value><fullName>MCL</fullName><label>MCL (Mantle Cell Lymphoma)</label><default>false</default></value>
+                <value><fullName>MZL</fullName><label>MZL (Marginal Zone Lymphoma)</label><default>false</default></value>
+                <value><fullName>CLL</fullName><label>CLL</label><default>false</default></value>
+                <value><fullName>Other</fullName><label>Other</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 2 – PEOPLE & GOVERNANCE
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>PI_Name__c</fullName>
+        <label>Principal Investigator</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>PI_Specialty__c</fullName>
+        <label>PI Specialty</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>CGT_Coordinator__c</fullName>
+        <label>CGT Coordinator</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Pharmacy_Lead__c</fullName>
+        <label>Pharmacy Lead</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Quality_Lead__c</fullName>
+        <label>Quality Lead</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Access_Lead__c</fullName>
+        <label>Access Lead</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Governance_Committee_Flag__c</fullName>
+        <label>Governance Committee Approved</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 3 – CAPACITY & INFRASTRUCTURE
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>ICU_Beds_Available__c</fullName>
+        <label>ICU Beds Available</label>
+        <type>Number</type>
+        <precision>6</precision>
+        <scale>0</scale>
+    </fields>
+    <fields>
+        <fullName>Infusion_Chairs__c</fullName>
+        <label>Infusion Chairs / Beds</label>
+        <type>Number</type>
+        <precision>6</precision>
+        <scale>0</scale>
+    </fields>
+    <fields>
+        <fullName>Apheresis_Chairs__c</fullName>
+        <label>Apheresis Chairs</label>
+        <type>Number</type>
+        <precision>6</precision>
+        <scale>0</scale>
+    </fields>
+    <fields>
+        <fullName>Max_Concurrent_CGT_Patients__c</fullName>
+        <label>Max Concurrent CGT Patients</label>
+        <type>Number</type>
+        <precision>6</precision>
+        <scale>0</scale>
+    </fields>
+    <fields>
+        <fullName>Cryostorage_Capacity__c</fullName>
+        <label>Cryostorage Capacity (units)</label>
+        <type>Number</type>
+        <precision>8</precision>
+        <scale>0</scale>
+    </fields>
+    <fields>
+        <fullName>Weekend_Coverage__c</fullName>
+        <label>Weekend Coverage Available</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Escalation_24x7__c</fullName>
+        <label>24x7 Escalation Protocol</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 4 – ACCREDITATION & CAPABILITY
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>FACT_JACIE_Accredited__c</fullName>
+        <label>FACT / JACIE Accredited</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>CGT_Experience__c</fullName>
+        <label>Prior CGT Experience</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>None</fullName><label>None</label><default>true</default></value>
+                <value><fullName>1-5 patients</fullName><label>1–5 patients</label><default>false</default></value>
+                <value><fullName>6-20 patients</fullName><label>6–20 patients</label><default>false</default></value>
+                <value><fullName>20+ patients</fullName><label>20+ patients</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Competing_CGT_Products__c</fullName>
+        <label>Competing CGT Products</label>
+        <type>LongTextArea</type>
+        <length>32768</length>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Annual_Patient_Volume_Est__c</fullName>
+        <label>Annual Patient Volume Estimate</label>
+        <type>Number</type>
+        <precision>8</precision>
+        <scale>0</scale>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 5 – CONTRACTS & AGREEMENTS
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>MSA_Status__c</fullName>
+        <label>MSA Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Not Started</fullName><label>Not Started</label><default>true</default></value>
+                <value><fullName>In Negotiation</fullName><label>In Negotiation</label><default>false</default></value>
+                <value><fullName>Executed</fullName><label>Executed</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>MSA_Signed_Date__c</fullName>
+        <label>MSA Signed Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>CTA_Status__c</fullName>
+        <label>CTA Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Not Started</fullName><label>Not Started</label><default>true</default></value>
+                <value><fullName>In Review</fullName><label>In Review</label><default>false</default></value>
+                <value><fullName>Executed</fullName><label>Executed</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Quality_Agreement_Status__c</fullName>
+        <label>Quality Agreement Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Not Started</fullName><label>Not Started</label><default>true</default></value>
+                <value><fullName>In Review</fullName><label>In Review</label><default>false</default></value>
+                <value><fullName>Finalized</fullName><label>Finalized</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>All_Contracts_Executed__c</fullName>
+        <label>All Contracts Executed</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 6 – QUALITY & COMPLIANCE
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>QA_Status__c</fullName>
+        <label>QA Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Pending</fullName><label>Pending</label><default>true</default></value>
+                <value><fullName>Approved</fullName><label>Approved</label><default>false</default></value>
+                <value><fullName>Conditional</fullName><label>Conditional</label><default>false</default></value>
+                <value><fullName>Failed</fullName><label>Failed</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Last_Inspection_Date__c</fullName>
+        <label>Last Inspection Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Open_Deviations__c</fullName>
+        <label>Open Deviations</label>
+        <type>Number</type>
+        <precision>6</precision>
+        <scale>0</scale>
+        <defaultValue>0</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Compliance_Notes__c</fullName>
+        <label>Compliance Notes</label>
+        <type>LongTextArea</type>
+        <length>32768</length>
+        <visibleLines>3</visibleLines>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 7 – PRICING & COMMERCIAL TERMS
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Contract_Price__c</fullName>
+        <label>Contract Price (USD)</label>
+        <type>Currency</type>
+        <precision>16</precision>
+        <scale>2</scale>
+    </fields>
+    <fields>
+        <fullName>Pricing_Tier__c</fullName>
+        <label>Pricing Tier</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Standard</fullName><label>Standard</label><default>true</default></value>
+                <value><fullName>Preferred</fullName><label>Preferred</label><default>false</default></value>
+                <value><fullName>Strategic</fullName><label>Strategic</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Pricing_Notes__c</fullName>
+        <label>Pricing Notes</label>
+        <type>LongTextArea</type>
+        <length>32768</length>
+        <visibleLines>3</visibleLines>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 8 – WORKFLOW & PROCESS
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Workflow_Mapping_Complete__c</fullName>
+        <label>Workflow Mapping Complete</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Patient_Flow_Description__c</fullName>
+        <label>Patient Flow Description</label>
+        <type>LongTextArea</type>
+        <length>32768</length>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Escalation_Protocol__c</fullName>
+        <label>Escalation Protocol Documented</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 9 – LOGISTICS & SHIPPING
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Cold_Chain_Capable__c</fullName>
+        <label>Cold Chain Capable</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Preferred_Courier__c</fullName>
+        <label>Preferred Courier</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Logistics_Route_Finalized__c</fullName>
+        <label>Logistics Route Finalized</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Test_Shipment_Completed__c</fullName>
+        <label>Test Shipment / Dry Run Completed</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 10 – TESTING & VALIDATION
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Validation_Status__c</fullName>
+        <label>Validation Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Not Started</fullName><label>Not Started</label><default>true</default></value>
+                <value><fullName>In Progress</fullName><label>In Progress</label><default>false</default></value>
+                <value><fullName>Passed</fullName><label>Passed</label><default>false</default></value>
+                <value><fullName>Failed</fullName><label>Failed</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Validation_Date__c</fullName>
+        <label>Validation Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Validation_Notes__c</fullName>
+        <label>Validation Notes</label>
+        <type>LongTextArea</type>
+        <length>32768</length>
+        <visibleLines>3</visibleLines>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 11 – SYSTEM ACCESS & CONFIGURATION
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>EHR_System__c</fullName>
+        <label>EHR System</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Epic</fullName><label>Epic</label><default>false</default></value>
+                <value><fullName>Cerner</fullName><label>Cerner</label><default>false</default></value>
+                <value><fullName>Meditech</fullName><label>Meditech</label><default>false</default></value>
+                <value><fullName>Allscripts</fullName><label>Allscripts</label><default>false</default></value>
+                <value><fullName>Other</fullName><label>Other</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>REMS_Enrolled__c</fullName>
+        <label>REMS Enrolled</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Ordering_Access_Configured__c</fullName>
+        <label>Ordering &amp; Scheduling Access Configured</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 12 – DOCUMENTATION & SOPs
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>SOP_Version__c</fullName>
+        <label>SOP Version</label>
+        <type>Text</type>
+        <length>50</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Document_Package_Uploaded__c</fullName>
+        <label>Site Documentation Package Uploaded</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Document_Repository_Link__c</fullName>
+        <label>Document Repository Link</label>
+        <type>Url</type>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 13 – TRAINING & EDUCATION
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Training_Plan_Approved__c</fullName>
+        <label>Training Plan Approved</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Training_Completion_Date__c</fullName>
+        <label>Training Completion Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Clinical_Team_Training_Done__c</fullName>
+        <label>Clinical Team Training Completed</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Pharmacy_Handling_Competency__c</fullName>
+        <label>Pharmacy Handling Competency Verified</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Avg_Assessment_Score__c</fullName>
+        <label>Avg Assessment Score (%)</label>
+        <type>Percent</type>
+        <precision>5</precision>
+        <scale>1</scale>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 14 – CERTIFICATION & READINESS
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Certification_Status__c</fullName>
+        <label>Certification Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Not Started</fullName><label>Not Started</label><default>true</default></value>
+                <value><fullName>In Review</fullName><label>In Review</label><default>false</default></value>
+                <value><fullName>Certified</fullName><label>Certified</label><default>false</default></value>
+                <value><fullName>Denied</fullName><label>Denied</label><default>false</default></value>
+                <value><fullName>Suspended</fullName><label>Suspended</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Certification_Date__c</fullName>
+        <label>Certification Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Activation_Committee_Signoff__c</fullName>
+        <label>Activation Committee Sign-Off</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 15 – PAYER & ACCESS
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Payer_Mix_Profile__c</fullName>
+        <label>Payer Mix Profile</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Predominantly Medicare</fullName><label>Predominantly Medicare</label><default>false</default></value>
+                <value><fullName>Mixed Commercial</fullName><label>Mixed Commercial</label><default>false</default></value>
+                <value><fullName>Predominantly Medicaid</fullName><label>Predominantly Medicaid</label><default>false</default></value>
+                <value><fullName>Academic/Self-Pay</fullName><label>Academic / Self-Pay</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Prior_Auth_Ready__c</fullName>
+        <label>Prior Auth Process Ready</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Access_Go_Live_Ready__c</fullName>
+        <label>Access Go-Live Ready</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Payer_Assessment_Complete__c</fullName>
+        <label>Payer Mix &amp; Pathway Assessment Complete</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 16 – CODING & REVENUE
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>J_Code_Configured__c</fullName>
+        <label>J-Code Configured</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Billing_Education_Date__c</fullName>
+        <label>Coding &amp; Billing Education Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Revenue_Cycle_Notes__c</fullName>
+        <label>Revenue Cycle Notes</label>
+        <type>LongTextArea</type>
+        <length>32768</length>
+        <visibleLines>3</visibleLines>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 17 – HUB & PATIENT SUPPORT
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>HUB_Integration_Status__c</fullName>
+        <label>HUB Integration Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Not Started</fullName><label>Not Started</label><default>true</default></value>
+                <value><fullName>In Progress</fullName><label>In Progress</label><default>false</default></value>
+                <value><fullName>Test Passed</fullName><label>Test Passed</label><default>false</default></value>
+                <value><fullName>Live</fullName><label>Live</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>HUB_Contact__c</fullName>
+        <label>HUB Contact Name</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Patient_Services_Enrolled__c</fullName>
+        <label>Patient Services Enrolled</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>HUB_Integration_Test_Done__c</fullName>
+        <label>HUB / Patient Support Integration Test Done</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 18 – PATIENT JOURNEY & SCHEDULING
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Scheduling_System__c</fullName>
+        <label>Scheduling System</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Avg_Wait_Days__c</fullName>
+        <label>Avg Wait Days (Consult to Apheresis)</label>
+        <type>Number</type>
+        <precision>5</precision>
+        <scale>0</scale>
+    </fields>
+    <fields>
+        <fullName>First_Patient_Approved__c</fullName>
+        <label>First Eligible Patient Approved</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>First_Infusion_Date__c</fullName>
+        <label>First Infusion Date (Actual)</label>
+        <type>Date</type>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 19 – CLINICAL OUTCOMES & SAFETY
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>CRS_Tracking__c</fullName>
+        <label>CRS Grade Tracking Active</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>ICANS_Tracking__c</fullName>
+        <label>ICANS Grade Tracking Active</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>SAE_Reporting_Process__c</fullName>
+        <label>SAE Reporting Process Documented</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Payer_Auth_Financial_Clearance__c</fullName>
+        <label>Payer Authorization &amp; Financial Clearance</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 20 – PERFORMANCE & METRICS
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Last_Review_Date__c</fullName>
+        <label>Last Quarterly Review Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>On_Time_Delivery_Pct__c</fullName>
+        <label>On-Time Delivery %</label>
+        <type>Percent</type>
+        <precision>5</precision>
+        <scale>1</scale>
+    </fields>
+    <fields>
+        <fullName>Patient_Satisfaction_Score__c</fullName>
+        <label>Patient Satisfaction Score</label>
+        <type>Number</type>
+        <precision>5</precision>
+        <scale>1</scale>
+    </fields>
+    <fields>
+        <fullName>Completion_Percentage__c</fullName>
+        <label>Overall Completion %</label>
+        <type>Percent</type>
+        <precision>5</precision>
+        <scale>0</scale>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 21 – LONG-TERM FOLLOW-UP
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>LTFU_Process_Live__c</fullName>
+        <label>LTFU &amp; Registry Process Live</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Registry_Enrollment_Count__c</fullName>
+        <label>Registry Enrollment Count</label>
+        <type>Number</type>
+        <precision>8</precision>
+        <scale>0</scale>
+        <defaultValue>0</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Annual_Recert_Due_Date__c</fullName>
+        <label>Annual Re-Certification Due Date</label>
+        <type>Date</type>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 22 – DECISION & RATIONALE
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Final_Decision__c</fullName>
+        <label>Final Decision</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Pending</fullName><label>Pending</label><default>true</default></value>
+                <value><fullName>Go</fullName><label>Go</label><default>false</default></value>
+                <value><fullName>No-Go</fullName><label>No-Go</label><default>false</default></value>
+                <value><fullName>On Hold</fullName><label>On Hold</label><default>false</default></value>
+                <value><fullName>Deferred</fullName><label>Deferred</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Decision_Notes__c</fullName>
+        <label>Decision Notes</label>
+        <type>LongTextArea</type>
+        <length>32768</length>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Decision_Date__c</fullName>
+        <label>Decision Date</label>
+        <type>Date</type>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 23 – STRATEGY & MARKET
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Strategic_Tier__c</fullName>
+        <label>Strategic Tier</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Tier 1 – Priority</fullName><label>Tier 1 – Priority</label><default>false</default></value>
+                <value><fullName>Tier 2 – Standard</fullName><label>Tier 2 – Standard</label><default>false</default></value>
+                <value><fullName>Tier 3 – Emerging</fullName><label>Tier 3 – Emerging</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Market_Priority__c</fullName>
+        <label>Market Priority</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>High</fullName><label>High</label><default>false</default></value>
+                <value><fullName>Medium</fullName><label>Medium</label><default>false</default></value>
+                <value><fullName>Low</fullName><label>Low</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Referral_Catchment_Area__c</fullName>
+        <label>Referral Catchment Area</label>
+        <type>Text</type>
+        <length>255</length>
+        <unique>false</unique>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         SECTION 24 – AUDIT & MONITORING
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Last_Audit_Date__c</fullName>
+        <label>Last Audit Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Next_Audit_Date__c</fullName>
+        <label>Next Audit Due Date</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Audit_Findings__c</fullName>
+        <label>Audit Findings</label>
+        <type>LongTextArea</type>
+        <length>32768</length>
+        <visibleLines>4</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Playbook_Updated__c</fullName>
+        <label>Playbook &amp; Tools Updated</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+    <!-- ═══════════════════════════════════════════════
+         MILESTONE TRACKING
+    ════════════════════════════════════════════════ -->
+    <fields>
+        <fullName>Current_Milestone_Group__c</fullName>
+        <label>Current Phase</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Site Qualification</fullName><label>Site Qualification</label><default>true</default></value>
+                <value><fullName>Contracting &amp; QA</fullName><label>Contracting &amp; QA</label><default>false</default></value>
+                <value><fullName>Operational Setup</fullName><label>Operational Setup</label><default>false</default></value>
+                <value><fullName>Training &amp; Certification</fullName><label>Training &amp; Certification</label><default>false</default></value>
+                <value><fullName>Access Readiness</fullName><label>Access Readiness</label><default>false</default></value>
+                <value><fullName>Activation &amp; First Patient</fullName><label>Activation &amp; First Patient</label><default>false</default></value>
+                <value><fullName>Ongoing Performance</fullName><label>Ongoing Performance</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Site_Status__c</fullName>
+        <label>Site Status</label>
+        <type>Picklist</type>
+        <valueSet>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Candidate</fullName><label>Candidate</label><default>true</default></value>
+                <value><fullName>In Progress</fullName><label>In Progress</label><default>false</default></value>
+                <value><fullName>Blocked</fullName><label>Blocked</label><default>false</default></value>
+                <value><fullName>Activated</fullName><label>Activated</label><default>false</default></value>
+                <value><fullName>Inactive</fullName><label>Inactive</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Activation_Date__c</fullName>
+        <label>Activation Date (Target)</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Activation_Date_Actual__c</fullName>
+        <label>Activation Date (Actual)</label>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Manufacturing_Slot_Confirmed__c</fullName>
+        <label>Manufacturing Slot &amp; Logistics Confirmed</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+
+</CustomObject>

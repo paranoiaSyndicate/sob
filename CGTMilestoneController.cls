@@ -198,4 +198,65 @@ public with sharing class CGTMilestoneController {
             throw new AuraHandledException('Error submitting milestone for approval: ' + e.getMessage());
         }
     }
+
+    /**
+     * Creates a new CGT_Site__c record for the Commercial pathway wizard,
+     * then seeds 7 PRD milestone-phase stage records via SiteStageGenerator.
+     * Returns the new record Id so the LWC can navigate directly to it.
+     */
+    @AuraEnabled
+    public static Id createCommercialSite(String siteType) {
+        if (String.isBlank(siteType)) {
+            throw new AuraHandledException('Site type is required.');
+        }
+
+        List<String> validTypes = new List<String>{
+            'Supply Site', 'Apheresis Site', 'Infusion Site'
+        };
+        if (!validTypes.contains(siteType)) {
+            throw new AuraHandledException('Invalid site type: ' + siteType);
+        }
+
+        try {
+            CGT_Site__c site = new CGT_Site__c(
+                Name                    = siteType + ' – ' + Date.today().format(),
+                Site_Type__c            = siteType,
+                Pathway__c              = 'Commercial',
+                Current_Milestone_Group__c = 'Site Qualification',
+                Site_Status__c          = 'Candidate',
+                Completion_Percentage__c = 0
+            );
+            insert site;
+
+            SiteStageGenerator.syncCGTStages(site);
+            return site.Id;
+        } catch (DmlException e) {
+            throw new AuraHandledException('Error creating site: ' + e.getDmlMessage(0));
+        } catch (Exception e) {
+            throw new AuraHandledException('Error creating site: ' + e.getMessage());
+        }
+    }
+
+    /**
+     * Returns all CGT_Site__c records with site type & status data.
+     */
+    @AuraEnabled(cacheable=true)
+    public static List<CGT_Site__c> getCGTSites(String siteType, String pathway) {
+        try {
+            String q = 'SELECT Id, Name, Site_Type__c, Pathway__c, Site_Status__c, ' +
+                       'Current_Milestone_Group__c, Completion_Percentage__c, ' +
+                       'Strategic_Tier__c, Region__c, Activation_Date__c ' +
+                       'FROM CGT_Site__c WHERE Id != null';
+            if (String.isNotBlank(siteType) && siteType != 'All') {
+                q += ' AND Site_Type__c = :siteType';
+            }
+            if (String.isNotBlank(pathway) && pathway != 'All') {
+                q += ' AND Pathway__c = :pathway';
+            }
+            q += ' WITH SECURITY_ENFORCED ORDER BY Name ASC';
+            return Database.query(q);
+        } catch (Exception e) {
+            throw new AuraHandledException('Error retrieving CGT sites: ' + e.getMessage());
+        }
+    }
 }

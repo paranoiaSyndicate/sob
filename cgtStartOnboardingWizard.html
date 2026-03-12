@@ -1,0 +1,146 @@
+<template>
+    <div class="wizard-wrapper">
+
+        <!-- Step indicator -->
+        <div class="wizard-steps">
+            <div class="step step-active">
+                <span class="step-number">1</span>
+                <span class="step-label">Select Site Type</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <span class="step-number">2</span>
+                <span class="step-label">Site Created</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-label">Complete Onboarding</span>
+            </div>
+        </div>
+
+        <!-- Wizard header -->
+        <div class="wizard-header">
+            <lightning-icon icon-name="standard:opportunity" size="large" class="wizard-header-icon"></lightning-icon>
+            <div>
+                <h1 class="wizard-title">Start New Commercial Onboarding</h1>
+                <p class="wizard-subtitle">Select a site type to create a new CGT commercial site and begin the onboarding workflow.</p>
+            </div>
+        </div>
+
+        <!-- Site type selection cards -->
+        <div class="site-type-grid">
+
+            <!-- Supply Site -->
+            <div class={supplyCardClass} data-value="Supply Site" onclick={handleCardClick}>
+                <div class="type-card-icon-wrap">
+                    <lightning-icon icon-name="standard:product" size="medium" class="type-card-icon"></lightning-icon>
+                </div>
+                <div class="type-card-body">
+                    <h2 class="type-card-title">Supply Site</h2>
+                    <p class="type-card-desc">Manufacturing &amp; cell processing facilities responsible for production logistics, cold-chain management, and quality release.</p>
+                    <ul class="type-card-tags">
+                        <li>Manufacturing</li>
+                        <li>Cold Chain</li>
+                        <li>QA / QC</li>
+                        <li>Logistics</li>
+                    </ul>
+                </div>
+                <template if:true={isSupplySelected}>
+                    <div class="selected-check">
+                        <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                        Selected
+                    </div>
+                </template>
+            </div>
+
+            <!-- Apheresis Site -->
+            <div class={apheresisCardClass} data-value="Apheresis Site" onclick={handleCardClick}>
+                <div class="type-card-icon-wrap">
+                    <lightning-icon icon-name="standard:service_appointment" size="medium" class="type-card-icon"></lightning-icon>
+                </div>
+                <div class="type-card-body">
+                    <h2 class="type-card-title">Apheresis Site</h2>
+                    <p class="type-card-desc">Patient cell collection centers performing leukapheresis procedures. Requires certified apheresis machines and trained clinical staff.</p>
+                    <ul class="type-card-tags">
+                        <li>Cell Collection</li>
+                        <li>Leukapheresis</li>
+                        <li>Patient Scheduling</li>
+                        <li>FACT / JACIE</li>
+                    </ul>
+                </div>
+                <template if:true={isApheresisSelected}>
+                    <div class="selected-check">
+                        <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                        Selected
+                    </div>
+                </template>
+            </div>
+
+            <!-- Infusion Site -->
+            <div class={infusionCardClass} data-value="Infusion Site" onclick={handleCardClick}>
+                <div class="type-card-icon-wrap">
+                    <lightning-icon icon-name="standard:care_request_reviewer" size="medium" class="type-card-icon"></lightning-icon>
+                </div>
+                <div class="type-card-body">
+                    <h2 class="type-card-title">Infusion Site</h2>
+                    <p class="type-card-desc">Cell Therapy Infusion Centers administering CAR-T and other CGT therapies. Full payer/access, HUB, patient journey, and CRS/ICANS management required.</p>
+                    <ul class="type-card-tags">
+                        <li>CAR-T Infusion</li>
+                        <li>Payer Access</li>
+                        <li>HUB Integration</li>
+                        <li>CRS / ICANS</li>
+                    </ul>
+                </div>
+                <template if:true={isInfusionSelected}>
+                    <div class="selected-check">
+                        <lightning-icon icon-name="utility:check" size="x-small"></lightning-icon>
+                        Selected
+                    </div>
+                </template>
+            </div>
+
+        </div>
+
+        <!-- Selection summary -->
+        <template if:true={selectedType}>
+            <div class="selection-summary">
+                <lightning-icon icon-name="utility:info" size="x-small" class="summary-icon"></lightning-icon>
+                <span>You selected: <strong>{selectedType}</strong> — Pathway: <strong>Commercial</strong></span>
+            </div>
+        </template>
+
+        <!-- Action buttons -->
+        <div class="wizard-footer">
+            <lightning-button
+                label="Cancel"
+                onclick={handleCancel}
+                class="slds-m-right_small">
+            </lightning-button>
+            <lightning-button
+                variant="brand"
+                label={createButtonLabel}
+                onclick={createSite}
+                disabled={disableCreate}
+                class="create-btn">
+            </lightning-button>
+        </div>
+
+        <!-- Error message -->
+        <template if:true={errorMessage}>
+            <div class="error-banner" role="alert">
+                <lightning-icon icon-name="utility:error" size="x-small" class="error-icon"></lightning-icon>
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <!-- Loading spinner -->
+        <template if:true={isCreating}>
+            <div class="spinner-overlay">
+                <lightning-spinner alternative-text="Creating site..." size="medium"></lightning-spinner>
+                <p class="spinner-label">Creating your CGT site record...</p>
+            </div>
+        </template>
+
+    </div>
+</template>

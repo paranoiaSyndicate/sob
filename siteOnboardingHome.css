@@ -177,3 +177,43 @@
     color: white;
     border-color: rgba(255,255,255,0.4);
 }
+
+/* Wizard CTA Banner */
+.wizard-cta-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: linear-gradient(135deg, #5867e8 0%, #9c27b0 100%);
+    border-radius: var(--tile-border-radius);
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 4px 16px rgba(88, 103, 232, 0.28);
+    flex-wrap: wrap;
+}
+
+.wizard-cta-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+}
+
+.wizard-cta-icon {
+    --slds-c-icon-color-background: rgba(255,255,255,0.2) !important;
+    --slds-c-icon-color-foreground: white !important;
+    border-radius: 8px;
+    padding: 0.25rem;
+    flex-shrink: 0;
+}
+
+.wizard-cta-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+}
+
+.wizard-cta-desc {
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 2px;
+}
